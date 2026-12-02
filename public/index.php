@@ -31,4 +31,4 @@ $productReport = new ProductReport($apiClient);
 
 $report = $productReport->generate($skus);
 
-var_dump($report);
+require __DIR__ . '/../templates/report.php';

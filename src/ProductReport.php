@@ -2,6 +2,12 @@
 
 class ProductReport
 {
+    public const WAREHOUSES = [
+        'Москва',
+        'Санкт-Петербург',
+        'Челябинск',
+    ];
+
     private ApiClient $apiClient;
 
     public function __construct(ApiClient $apiClient)
@@ -24,14 +30,16 @@ class ProductReport
 
                 $warehouses = array_column($stocks['result']['stocks'], 'quantity', 'warehouse');
 
+                $productStocks = [];
+
+                foreach (self::WAREHOUSES as $warehouse) {
+                    $productStocks[$warehouse] = $warehouses[$warehouse] ?? 0;
+                }
+
                 $report[] = [
                     'sku' => $sku,
                     'name' => $card['result']['name'],
-                    'stocks' => [
-                        'Москва' => $warehouses['Москва'] ?? 0,
-                        'Санкт-Петербург' => $warehouses['Санкт-Петербург'] ?? 0,
-                        'Челябинск' => $warehouses['Челябинск'] ?? 0,
-                    ],
+                    'stocks' => $productStocks,
                 ];
             } catch (RuntimeException $e) {
                 $report[] = [
