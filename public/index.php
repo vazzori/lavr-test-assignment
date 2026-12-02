@@ -2,10 +2,33 @@
 
 require_once __DIR__ . '/../vendor/autoload.php';
 require_once __DIR__ . '/../src/ApiClient.php';
+require_once __DIR__ . '/../src/ProductReport.php';
 
-$config = parse_ini_file(__DIR__ . '/../.env', false, INI_SCANNER_RAW);
+$configPath = __DIR__ . '/../.env';
 
-$apiClient = new ApiClient($config['API_KEY']);
+if (!is_readable($configPath)) {
+    exit('Нет .env');
+}
 
-var_dump($apiClient->getProductCard('SKU-001'));
-var_dump($apiClient->getProductStocks('SKU-001'));
+$config = parse_ini_file($configPath, false, INI_SCANNER_RAW);
+$apiKey = trim($config['API_KEY'] ?? '');
+
+if (empty($apiKey)) {
+    exit('Нет API_KEY');
+}
+
+$skus = [
+    'SKU-001',
+    'SKU-002',
+    'SKU-003',
+    'SKU-004',
+    'SKU-005',
+    'SKU-006',
+];
+
+$apiClient = new ApiClient($apiKey);
+$productReport = new ProductReport($apiClient);
+
+$report = $productReport->generate($skus);
+
+var_dump($report);
