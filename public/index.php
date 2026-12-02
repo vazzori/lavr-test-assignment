@@ -7,14 +7,14 @@ require_once __DIR__ . '/../src/ProductReport.php';
 $configPath = __DIR__ . '/../.env';
 
 if (!is_readable($configPath)) {
-    exit('Нет .env');
+    exit('Отсутствует файл конфигурации');
 }
 
 $config = parse_ini_file($configPath, false, INI_SCANNER_RAW);
 $apiKey = trim($config['API_KEY'] ?? '');
 
 if (empty($apiKey)) {
-    exit('Нет API_KEY');
+    exit('Отсутствует API-ключ');
 }
 
 $skus = [
